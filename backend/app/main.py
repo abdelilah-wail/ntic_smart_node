@@ -81,6 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         telemetry_service=telemetry_service,
         event_bus=event_bus,
         door_open_duration_s=cfg.door_open_duration_s,
+        feedback_reset_seconds=cfg.feedback_reset_seconds,
     )
 
     @asynccontextmanager

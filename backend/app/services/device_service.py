@@ -26,6 +26,7 @@ class DeviceService:
         telemetry_service: TelemetryService,
         event_bus: EventBus,
         door_open_duration_s: float = 3.0,
+        feedback_reset_seconds: float = 3.0,
     ) -> None:
         self._access = access_manager
         self._lighting = lighting_manager
@@ -35,7 +36,9 @@ class DeviceService:
         self._telemetry = telemetry_service
         self._event_bus = event_bus
         self._door_open_duration_s = door_open_duration_s
+        self._feedback_reset_seconds = feedback_reset_seconds
         self._door_close_task: asyncio.Task[None] | None = None
+        self._feedback_reset_task: asyncio.Task[None] | None = None
 
     def get_state(self) -> DeviceState:
         return self._telemetry.get_state()
@@ -55,6 +58,10 @@ class DeviceService:
     async def simulate_tamper(self, value: bool) -> DeviceState:
         active = self._security.set_tamper(value)
         self._feedback.on_tamper(active)
+        if active:
+            self._cancel_feedback_reset()
+        else:
+            self._schedule_feedback_reset()
         state = self._telemetry.get_state()
         await self._event_bus.publish("tamper", {"tamper": active})
         await self._event_bus.publish("state_changed", state.model_dump())
@@ -75,6 +82,7 @@ class DeviceService:
             )
         else:
             self._feedback.on_access_denied(normalized)
+        self._schedule_feedback_reset()
 
         state = self._telemetry.get_state()
         await self._event_bus.publish(
@@ -94,6 +102,7 @@ class DeviceService:
         self._access.open_door()
         self._feedback.on_door_opened_remotely()
         self._schedule_door_close()
+        self._schedule_feedback_reset()
         state = self._telemetry.get_state()
         await self._event_bus.publish("door", {"door_open": True, "source": "remote"})
         await self._event_bus.publish("state_changed", state.model_dump())
@@ -120,7 +129,6 @@ class DeviceService:
         try:
             await asyncio.sleep(self._door_open_duration_s)
             self._access.close_door()
-            self._feedback.on_door_closed(self._security.is_alarm_active())
             state = self._telemetry.get_state()
             await self._event_bus.publish(
                 "door",
@@ -131,8 +139,29 @@ class DeviceService:
             # Cancelled when a newer door-open request extends the timer or on shutdown.
             pass
 
+    def _cancel_feedback_reset(self) -> None:
+        if self._feedback_reset_task is not None and not self._feedback_reset_task.done():
+            self._feedback_reset_task.cancel()
+
+    def _schedule_feedback_reset(self) -> None:
+        self._cancel_feedback_reset()
+        self._feedback_reset_task = asyncio.create_task(self._auto_reset_feedback())
+
+    async def _auto_reset_feedback(self) -> None:
+        try:
+            await asyncio.sleep(self._feedback_reset_seconds)
+            if self._security.is_alarm_active():
+                return
+            self._feedback.on_idle()
+            state = self._telemetry.get_state()
+            await self._event_bus.publish("state_changed", state.model_dump())
+        except asyncio.CancelledError:
+            # Cancelled when a newer feedback event restarts the timer or on shutdown.
+            pass
+
     async def shutdown(self) -> None:
-        """Cancel any active background door timer."""
-        if self._door_close_task is not None and not self._door_close_task.done():
-            self._door_close_task.cancel()
-            await asyncio.gather(self._door_close_task, return_exceptions=True)
+        """Cancel any active background timers."""
+        for task in (self._door_close_task, self._feedback_reset_task):
+            if task is not None and not task.done():
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)

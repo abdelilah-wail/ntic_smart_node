@@ -10,6 +10,7 @@ class Settings:
     """Runtime settings for NTIC SmartNode backend."""
 
     door_open_duration_s: float = float(os.getenv("SMARTNODE_DOOR_DURATION_S", "3.0"))
+    feedback_reset_seconds: float = float(os.getenv("SMARTNODE_FEEDBACK_RESET_S", "3.0"))
     dark_threshold: int = int(os.getenv("SMARTNODE_DARK_THRESHOLD", "2000"))
     dark_is_high: bool = os.getenv("SMARTNODE_DARK_IS_HIGH", "true").lower() == "true"
     db_path: str = os.getenv("SMARTNODE_DB_PATH", str(Path("smartnode.db")))

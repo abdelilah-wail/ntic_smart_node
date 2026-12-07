@@ -50,7 +50,7 @@ Simulate LDR ambient light level (`0` = very bright, `4095` = very dark; default
 **Response `200 OK`**: Updated `DeviceState` JSON.
 
 ### `POST /api/simulate/card`
-Simulate an NFC/RFID card scan.
+Simulate an NFC/RFID card scan. The display message and status LED automatically return to the idle state (`"NTIC SmartNode pret"`, `"green"`) after `3.0` s (unless a tamper alarm is active).
 
 **Request**
 ```json
