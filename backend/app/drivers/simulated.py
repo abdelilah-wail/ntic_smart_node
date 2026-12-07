@@ -94,7 +94,7 @@ class SimulatedStatusLedDriver(StatusLedDriver):
 
 
 class SimulatedDisplayDriver(DisplayDriver):
-    def __init__(self, initial: str = "NTIC SmartNode Ready") -> None:
+    def __init__(self, initial: str = "NTIC SmartNode pret") -> None:
         self._message = initial
 
     def read(self) -> str:

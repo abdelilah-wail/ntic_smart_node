@@ -82,13 +82,23 @@ def test_feedback_manager() -> None:
     feedback.on_access_denied("BAD01")
     assert led.read() == "red"
     assert buzzer.read() == "beep_error"
-    assert "BAD01" in display.read()
+    assert display.read() == "REFUSE : BAD01"
+
+    feedback.on_access_granted("PROF01")
+    assert led.read() == "green"
+    assert buzzer.read() == "beep_ok"
+    assert display.read() == "AUTORISE : PROF01"
+
+    feedback.on_door_opened_remotely()
+    assert led.read() == "blue"
+    assert display.read() == "Porte ouverte (distance)"
 
     feedback.on_tamper(True)
     assert led.read() == "red"
     assert buzzer.read() == "alarm"
-    assert display.read() == "TAMPER ALARM!"
+    assert display.read() == "ALERTE : boitier force"
 
     feedback.on_tamper(False)
     assert led.read() == "green"
     assert buzzer.read() == "off"
+    assert display.read() == "NTIC SmartNode pret"

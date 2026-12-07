@@ -19,22 +19,22 @@ class FeedbackManager:
     def on_idle(self) -> None:
         self._led.write("green")
         self._buzzer.write("off")
-        self._display.write("NTIC SmartNode Ready")
+        self._display.write("NTIC SmartNode pret")
 
     def on_access_granted(self, card_id: str) -> None:
         self._led.write("green")
         self._buzzer.write("beep_ok")
-        self._display.write(f"Access Granted: {card_id}")
+        self._display.write(f"AUTORISE : {card_id}")
 
     def on_access_denied(self, card_id: str) -> None:
         self._led.write("red")
         self._buzzer.write("beep_error")
-        self._display.write(f"Access Denied: {card_id}")
+        self._display.write(f"REFUSE : {card_id}")
 
     def on_door_opened_remotely(self) -> None:
         self._led.write("blue")
         self._buzzer.write("beep_ok")
-        self._display.write("Door Opened (Remote)")
+        self._display.write("Porte ouverte (distance)")
 
     def on_door_closed(self, alarm_active: bool = False) -> None:
         if alarm_active:
@@ -46,7 +46,7 @@ class FeedbackManager:
         if active:
             self._led.write("red")
             self._buzzer.write("alarm")
-            self._display.write("TAMPER ALARM!")
+            self._display.write("ALERTE : boitier force")
         else:
             self.on_idle()
 

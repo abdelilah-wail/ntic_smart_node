@@ -25,7 +25,7 @@ Returns the current simulated device state snapshot.
   "door_open": false,
   "tamper": false,
   "led_color": "green",
-  "display_message": "NTIC SmartNode Ready"
+  "display_message": "NTIC SmartNode pret"
 }
 ```
 
@@ -64,7 +64,7 @@ Simulate an NFC/RFID card scan.
   "granted": true,
   "door_open": true,
   "led_color": "green",
-  "display_message": "Access Granted: PROF01"
+  "display_message": "AUTORISE : PROF01"
 }
 ```
 
@@ -158,7 +158,7 @@ Emitted after any sensor simulation, card scan, tamper change, remote door open,
     "door_open": false,
     "tamper": false,
     "led_color": "green",
-    "display_message": "NTIC SmartNode Ready"
+    "display_message": "NTIC SmartNode pret"
   },
   "timestamp": "2026-12-07T00:23:29.768525+00:00"
 }

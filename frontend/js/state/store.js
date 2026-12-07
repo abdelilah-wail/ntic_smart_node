@@ -13,7 +13,7 @@ const INITIAL_DEVICE_STATE = {
   door_open: false,
   tamper: false,
   led_color: "green",
-  display_message: "NTIC SmartNode Ready",
+  display_message: "NTIC SmartNode pret",
 };
 
 export function createStore() {
