@@ -46,7 +46,7 @@ export function translateEventType(type) {
     case "door":
       return "Porte";
     case "tamper":
-      return "Sabotage";
+      return "Arrachement";
     default:
       return type;
   }

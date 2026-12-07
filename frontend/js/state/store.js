@@ -92,14 +92,37 @@ export function createStore() {
     }
   }
 
+  function describeStateDiff(prev, next) {
+    const changes = [];
+    if (next.presence !== prev.presence) {
+      changes.push(next.presence ? "Présence détectée" : "Présence terminée");
+    }
+    if (next.light_level !== prev.light_level) {
+      changes.push(`Luminosité ${next.light_level} (${next.is_dark ? "obscurité" : "clair"})`);
+    }
+    if (next.lighting_on !== prev.lighting_on) {
+      changes.push(next.lighting_on ? "Lampe allumée" : "Lampe éteinte");
+    }
+    return changes.join(" · ");
+  }
+
   function handleWsEvent(event) {
-    const nextEvents = [event, ...state.events].slice(0, 15);
-    const patch = { events: nextEvents };
+    const patch = {};
+    let eventToStore = event;
 
     if (event.type === "state_changed" && event.payload) {
-      patch.device = { ...state.device, ...event.payload };
+      const nextDevice = { ...state.device, ...event.payload };
+      const summary = describeStateDiff(state.device, nextDevice);
+      patch.device = nextDevice;
+      eventToStore = summary ? { ...event, summary } : null;
     }
-    setState(patch);
+
+    if (eventToStore) {
+      patch.events = [eventToStore, ...state.events].slice(0, 15);
+    }
+    if (Object.keys(patch).length > 0) {
+      setState(patch);
+    }
 
     if (event.type === "access") {
       refreshAccessLog();

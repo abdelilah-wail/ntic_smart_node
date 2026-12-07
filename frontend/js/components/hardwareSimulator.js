@@ -86,7 +86,7 @@ export function mount(rootElement, store) {
   const tamperBtn = el("button", {
     className: "btn btn--secondary",
     attrs: { type: "button", id: "sim-tamper-btn", "aria-pressed": "false" },
-    text: "Sabotage : Inactif",
+    text: "Arrachement : Inactif",
     onClick: () => {
       const current = store.getState().device.tamper;
       store.simulateTamper(!current).catch(() => {});
@@ -125,7 +125,7 @@ export function mount(rootElement, store) {
       el(
         "div",
         { className: "sim-block" },
-        el("label", { attrs: { for: "sim-tamper-btn" }, text: "Contact anti-sabotage" }),
+        el("label", { attrs: { for: "sim-tamper-btn" }, text: "Contact anti-arrachement" }),
         tamperBtn
       )
     )
@@ -150,7 +150,7 @@ export function mount(rootElement, store) {
 
     tamperBtn.disabled = disabled;
     tamperBtn.setAttribute("aria-pressed", String(tamper));
-    tamperBtn.textContent = tamper ? "Sabotage : ACTIF" : "Sabotage : Inactif";
+    tamperBtn.textContent = tamper ? "Arrachement : ACTIF" : "Arrachement : Inactif";
     tamperBtn.className = tamper ? "btn btn--danger" : "btn btn--secondary";
   });
 }

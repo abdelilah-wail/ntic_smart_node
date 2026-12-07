@@ -2,6 +2,9 @@ import { clearChildren, el } from "/js/utils/dom.js";
 import { formatTime, translateEventType } from "/js/utils/format.js";
 
 function summarizeEvent(event) {
+  if (event.summary) {
+    return event.summary;
+  }
   const p = event.payload || {};
   switch (event.type) {
     case "access":
@@ -9,11 +12,9 @@ function summarizeEvent(event) {
     case "door":
       return p.door_open
         ? `Porte ouverte (${p.source === "remote" ? "à distance" : p.card_id || "carte"})`
-        : "Porte refermée automatiquement";
+        : "Porte fermée automatiquement";
     case "tamper":
-      return p.tamper ? "Sabotage déclenché" : "Sabotage rétabli";
-    case "state_changed":
-      return `Lumière ${p.lighting_on ? "ON" : "OFF"} | Porte ${p.door_open ? "ouverte" : "fermée"}`;
+      return p.tamper ? "Arrachement déclenché" : "Arrachement rétabli";
     default:
       return JSON.stringify(p);
   }

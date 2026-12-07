@@ -58,12 +58,17 @@ body {
   grid-column: span 3;
 }
 
+.card--span2 {
+  grid-column: span 2;
+}
+
 @media (max-width: 960px) {
   .dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .card--wide {
+  .card--wide,
+  .card--span2 {
     grid-column: span 2;
   }
 }
@@ -79,7 +84,8 @@ body {
     margin: var(--space-4) auto;
   }
 
-  .card--wide {
+  .card--wide,
+  .card--span2 {
     grid-column: span 1;
   }
 }

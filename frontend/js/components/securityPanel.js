@@ -6,11 +6,11 @@ export function mount(rootElement, store) {
 
     clearChildren(rootElement);
     rootElement.append(
-      el("h2", { className: "card-title", attrs: { id: "security-heading" }, text: "Sécurité anti-sabotage" }),
+      el("h2", { className: "card-title", attrs: { id: "security-heading" }, text: "Sécurité anti-arrachement" }),
       el(
         "div",
         { className: "status-row" },
-        el("span", { className: "status-label", text: "Capteur de sabotage" }),
+        el("span", { className: "status-label", text: "Capteur anti-arrachement" }),
         el("span", {
           className: tamper ? "badge badge--err" : "badge badge--ok",
           text: tamper ? "ALERTE" : "Normal",
