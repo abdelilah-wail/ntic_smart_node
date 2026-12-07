@@ -51,3 +51,15 @@ uvicorn app.main:app --reload
 ```
 
 Then open `http://127.0.0.1:8000/` in your browser.
+
+## Relation avec le firmware
+
+Dans cette version, le backend fonctionne avec des **drivers simulés en mémoire** (implémentation logicielle des interfaces matérielles définies dans `backend/app/drivers/base.py`). Le dossier `firmware/` contient l'implémentation matérielle de la même architecture en couches pour l'ESP32-S3 (`drivers`, `managers`, `services`, `ui`) et publie ses messages via MQTT. La connexion entre les deux (ajout d'un driver ou d'une passerelle MQTT côté backend) constitue une évolution future planifiée et **n'est pas implémentée dans cette version**.
+
+| Couche Firmware (`firmware/`) | Équivalent Backend / Frontend | Rôle |
+| --- | --- | --- |
+| `lib/drivers/` | `backend/app/drivers/` | Accès matériel brut (réel sur ESP32-S3, simulé en mémoire côté backend) |
+| `lib/managers/` | `backend/app/managers/` | Règles métier locales (accès, éclairage, sécurité, retour utilisateur) |
+| `lib/services/` | `backend/app/services/` | Orchestration, télémétrie et communication (MQTT vs REST/WebSocket) |
+| `lib/ui/` (`ScreenUI`) | `frontend/` | Interface utilisateur et intégration des composants |
+
