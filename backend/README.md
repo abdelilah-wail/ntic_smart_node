@@ -1,8 +1,8 @@
-# NTIC SmartNode – Backend
+# NTIC SmartNode — Backend
 
-FastAPI backend for the NTIC SmartNode connected object (door access control + smart lighting).
+Backend FastAPI de l'objet connecté NTIC SmartNode (contrôle d'accès et éclairage intelligent).
 
-## Setup & Run (from `backend/`)
+## Installation et exécution (depuis `backend/`)
 
 ```bash
 python3 -m venv .venv
@@ -11,18 +11,18 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-## Run Tests (from `backend/`)
+## Exécuter les tests (depuis `backend/`)
 
 ```bash
 pytest -q
 ```
 
-## Architecture & Dependency Rule
+## Architecture et règle de dépendance
 
-Dependency rule: **`api -> services -> managers -> drivers`**; **`repositories`** are used by **`services`** only. A lower layer never imports a higher one.
+Règle de dépendance : **`api -> services -> managers -> drivers`** ; **`repositories`** est utilisé uniquement par **`services`**. Une couche inférieure n'importe jamais une couche supérieure.
 
-- **Drivers (`app/drivers/`)**: Abstract hardware interfaces (`base.py`) and in-memory simulated implementations (`simulated.py`) exposing only `read()` / `write()` primitives with zero business logic.
-- **Managers (`app/managers/`)**: Pure business rules (`AccessManager`, `LightingManager`, `SecurityManager`, `FeedbackManager`) depending exclusively on drivers.
-- **Repositories (`app/repositories/`)**: SQLite persistence (`SqliteRepository`) for authorised cards and access logs.
-- **Services (`app/services/`)**: Orchestration (`DeviceService`), card/log registry (`AccessService`), state snapshots (`TelemetryService`), and in-process WebSocket pub/sub (`EventBus`).
-- **API (`app/api/`)**: FastAPI REST endpoints (`routes.py`) and WebSocket stream (`ws.py`), wired together in `app/main.py`.
+- **Drivers (`app/drivers/`)** : interfaces matérielles abstraites (`base.py`) et implémentations simulées en mémoire (`simulated.py`) exposant uniquement `read()` et `write()`, sans logique métier.
+- **Managers (`app/managers/`)** : règles métier pures (`AccessManager`, `LightingManager`, `SecurityManager`, `FeedbackManager`) dépendant exclusivement des drivers.
+- **Repositories (`app/repositories/`)** : persistance SQLite (`SqliteRepository`) pour les cartes autorisées et le journal d'accès.
+- **Services (`app/services/`)** : orchestration (`DeviceService`), registre des cartes et logs (`AccessService`), instantané d'état (`TelemetryService`) et bus pub/sub WebSocket (`EventBus`).
+- **API (`app/api/`)** : endpoints REST (`routes.py`) et flux WebSocket (`ws.py`), assemblés dans `app/main.py`.
