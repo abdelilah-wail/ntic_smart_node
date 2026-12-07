@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NTIC SmartNode — Tableau de bord</title>
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+  </head>
+  <body>
+    <header id="status-bar" class="site-header"></header>
+
+    <main class="dashboard-grid">
+      <section id="door-panel" class="card" aria-labelledby="door-heading"></section>
+      <section id="lighting-panel" class="card" aria-labelledby="lighting-heading"></section>
+      <section id="security-panel" class="card" aria-labelledby="security-heading"></section>
+      <section id="hardware-simulator" class="card card--wide" aria-labelledby="simulator-heading"></section>
+      <section id="cards-manager" class="card" aria-labelledby="cards-heading"></section>
+      <section id="access-log" class="card" aria-labelledby="log-heading"></section>
+      <section id="event-feed" class="card card--wide" aria-labelledby="feed-heading"></section>
+    </main>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
